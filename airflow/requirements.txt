@@ -1,0 +1,21 @@
+pandas
+SQLAlchemy
+secure-smtplib
+email-to
+matplotlib
+data-diff
+openmetadata-ingestion==1.5.6
+scikit-learn
+cloudscraper
+gspread
+gspread-dataframe
+openpyxl
+boto3
+duckdb
+minio
+pyarrow
+apache-airflow-providers-postgres
+requests
+# dipakai dag_utils.py (DAG day43_batch_pipeline) untuk docker exec
+# job spark di container day43-spark — perlu rebuild image airflow
+docker
