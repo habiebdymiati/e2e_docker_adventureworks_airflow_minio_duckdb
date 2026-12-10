@@ -8,3 +8,13 @@ logs/
 # Huge SQL dump > GitHub 100MB limit
 install-d.sql
 airflow/dags/sarinah_project/sarinah_parquet/employees.parquet
+
+# Berkas sementara Jupyter
+.ipynb_checkpoints/
+
+# Metastore Derby lokal yang dibuat Spark/Hive saat dijalankan
+metastore_db/
+derby.log
+
+# Variabel lingkungan lokal
+.env
