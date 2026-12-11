@@ -14,6 +14,8 @@ Data penjualan dan SDM AdventureWorks tersimpan di database operasional. Menjala
 
 ## Arsitektur
 
+![Desain sistem](docs/desain-sistem.png)
+
 ```
 PostgreSQL (AdventureWorks)
         |
@@ -161,6 +163,12 @@ Prasyarat: Docker atau Podman beserta Compose. Rincian tiap langkah, termasuk pe
 5. **Jalankan DAG.** Untuk penjualan, jalankan `elt_01_ingestion` lalu `elt_02_transform_duckdb`. Untuk SDM, cukup jalankan `dag_hr_ingestion`; transformasinya terpicu sendiri.
 
 6. **Periksa hasil.** Berkas Parquet terlihat di konsol MinIO (`http://localhost:9001`), dan tabel gold bisa dibuka dari berkas DuckDB di `airflow/dags/repo/` dengan DBeaver atau DuckDB CLI.
+
+## Studi kasus El Niño
+
+Latihan kelas yang memakai stack yang sama (Airflow, MinIO, DuckDB) untuk data cuaca. DAG `elnino_etl_pipeline` menarik data historis dan prakiraan dari API Open-Meteo untuk 15 kota, menyimpannya sebagai JSON di MinIO, lalu membentuk star schema di DuckDB: 2 dimensi, 4 tabel fakta (cuaca, risiko kekeringan, risiko karhutla, prioritas mitigasi), dan 4 tabel gold. Tiap tabel fakta berisi 5.685 baris, satu baris per kota per hari. Rinciannya ada di `In_Class_Exercise_El_Nino_ETL.md`.
+
+![Desain sistem studi kasus El Niño](docs/desain-sistem-elnino.png)
 
 ## DAG lain di repositori
 
